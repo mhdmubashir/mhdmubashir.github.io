@@ -3,7 +3,6 @@ export interface PersonalData {
   title: string;
   tagline: string;
   location: string;
-  phone: string;
   email: string;
   github: string;
   linkedin: string;

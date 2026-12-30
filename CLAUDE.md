@@ -29,7 +29,7 @@ Push to `main` runs `.github/workflows/publish.yml`: `npm ci` → `astro check` 
 - `src/data/portfolioData.json` — all page content (personal, about, skills, experience, projects + policy markdown, apps, CTA labels). Typed by `src/types/index.ts`; extend the interface first when adding a field.
 - `src/lib/site.ts` — site URL, title/description templates, keywords, OG image, Google verification, JSON-LD constants. `absoluteUrl()` builds canonical URLs.
 
-`src/lib/content.ts` wraps the JSON with the helpers every page shares: `projectSlug()`/`policyPath()` (the single definition of the policy URL scheme), `allPolicies()`, `sections` (home anchor ids + nav labels), `whatsappUrl()`.
+`src/lib/content.ts` wraps the JSON with the helpers every page shares: `projectSlug()`/`policyPath()` (the single definition of the policy URL scheme), `allPolicies()`, `sections` (home anchor ids + nav labels).
 
 **Routing / URL scheme is frozen to match the previous Next.js export:** `trailingSlash: "never"` and `build.format: "file"` in `astro.config.mjs`, so `/policies/examease/privacy-policy` is served from `privacy-policy.html`. Don't change these without adding redirects; Search Console has these URLs and `/sitemap.xml`.
 

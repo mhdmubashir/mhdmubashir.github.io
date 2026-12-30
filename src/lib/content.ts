@@ -35,12 +35,3 @@ export const sections = [
 export const staticPages = [{ path: "/about", label: "About" }] as const;
 
 export type SectionId = (typeof sections)[number]["id"];
-
-/** WhatsApp deep link with the same prefilled greeting as v1. */
-export function whatsappUrl(phone: string): string {
-  const digits = phone.replace(/[^0-9]/g, "");
-  const text = encodeURIComponent(
-    "Hi Muhammed Mubashir, I came across your portfolio website and would like to connect!",
-  );
-  return `https://wa.me/${digits}?text=${text}`;
-}

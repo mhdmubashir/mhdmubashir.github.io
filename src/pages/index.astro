@@ -7,9 +7,8 @@ import ProjectItem from "@/components/ProjectItem.astro";
 import AppItem from "@/components/AppItem.astro";
 import Divider from "@/components/sketch/Divider.astro";
 import Annotation from "@/components/sketch/Annotation.astro";
-import Circled from "@/components/sketch/Circled.astro";
 import portrait from "@/assets/portrait.jpg";
-import { data, whatsappUrl } from "@/lib/content";
+import { data } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const { personal, about, skills, experience, projects, apps, cta, faq } = data;
@@ -29,7 +28,6 @@ const personJsonLd = {
   image: `${site.url}/og-image.png`,
   jobTitle: site.jobTitle,
   email: `mailto:${personal.email}`,
-  telephone: personal.phone,
   address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
   homeLocation: { "@type": "Place", name: "Kerala, India" },
   workLocation: { "@type": "Place", name: "United Arab Emirates" },
@@ -154,10 +152,6 @@ const webSiteJsonLd = {
           <dd><a class="pencil-link" href={`mailto:${personal.email}`}>{personal.email}</a></dd>
         </div>
         <div>
-          <dt class="mono">Phone</dt>
-          <dd><a class="pencil-link" href={`tel:${personal.phone}`}>{personal.phone}</a></dd>
-        </div>
-        <div>
           <dt class="mono">Location</dt>
           <dd>{personal.location}</dd>
         </div>
@@ -167,9 +161,6 @@ const webSiteJsonLd = {
         <span class="mono">Elsewhere</span>
         <a class="pencil-link ext" href={personal.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="pencil-link ext" href={personal.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="pencil-link ext" href={whatsappUrl(personal.phone)} target="_blank" rel="noopener noreferrer">
-          <Circled>WhatsApp</Circled>
-        </a>
       </p>
     </Section>
 
